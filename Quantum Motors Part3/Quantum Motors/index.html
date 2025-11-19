@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Motors - The Future of Automotive Excellence</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Quantum Motors - Pioneering the future of electric vehicles with cutting-edge technology, sustainable innovation, and unparalleled performance.">
+    <meta name="keywords" content="electric vehicles, quantum motors, sustainable transportation, EV technology, autonomous driving">
+    <meta name="author" content="Quantum Motors">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Quantum Motors - The Future of Automotive Excellence">
+    <meta property="og:description" content="Experience the future of automotive innovation with cutting-edge technology and unparalleled performance">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantummotors.com/">
+    <meta property="og:image" content="https://quantummotors.com/images/og-image.jpg">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quantum Motors - The Future of Automotive Excellence">
+    <meta name="twitter:description" content="Experience the future of automotive innovation with cutting-edge technology and unparalleled performance">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Quantum Motors",
+      "url": "https://quantummotors.com",
+      "logo": "https://quantummotors.com/images/logo.png",
+      "description": "Pioneering the future of electric vehicles with cutting-edge technology",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Innovation District",
+        "addressLocality": "Silicon Valley",
+        "addressRegion": "CA",
+        "postalCode": "94025",
+        "addressCountry": "US"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Quantum Splash Screen -->
+    <div id="quantum-splash" class="quantum-splash">
+        <div class="quantum-loader"></div>
+        <div class="quantum-logo">QUANTUM</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="quantum-nav">
+        <div class="nav-container">
+            <div class="logo">QUANTUM</div>
+            <ul class="nav-links">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="models.html">🚗 Models</a></li>
+                <li><a href="technology.html">💡 Technology</a></li>
+                <li><a href="experience.html">✨ Experience</a></li>
+                <li><a href="contact.html">📞 Contact</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search Quantum...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="quantum-main">
+        <!-- Hero Section -->
+        <section class="quantum-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Quantum Revolution</h1>
+                    <p class="hero-subtitle">Experience the future of automotive innovation with cutting-edge technology and unparalleled performance</p>
+                    <a href="models.html" class="cta-button">Explore Models</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="quantum-features">
+            <div class="container">
+                <h2 class="text-center mb-3">Quantum Advantages</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Instant Torque</h3>
+                        <p>0-100 km/h in 2.3 seconds with our advanced electric propulsion system</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Quantum AI</h3>
+                        <p>Self-learning AI that adapts to your driving style and preferences</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">♻️</div>
+                        <h3>Sustainable Innovation</h3>
+                        <p>Carbon-neutral manufacturing and 98% recyclable materials</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Models -->
+        <section class="car-showcase">
+            <div class="container">
+                <h2 class="text-center mb-3">Flagship Models</h2>
+                <div class="car-grid">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Quantum E-Tron" class="car-image">
+                        <div class="car-info">
+                            <h3>Quantum E-Tron</h3>
+                            <p class="car-specs">1,200 HP • 0-100 km/h: 2.3s • 800 km range</p>
+                            <p>Our flagship electric hypercar with quantum computing capabilities</p>
+                            <a href="models.html#etron" class="cta-button">Discover</a>
+                        </div>
+                    </div>
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Quantum S-Series" class="car-image">
+                        <div class="car-info">
+                            <h3>Quantum S-Series</h3>
+                            <p class="car-specs">800 HP • AI Autonomous • Solar Charging</p>
+                            <p>The autonomous luxury sedan that redefines intelligent transportation</p>
+                            <a href="models.html#sseries" class="cta-button">Discover</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Gallery Section -->
+        <section class="lightbox-gallery">
+            <div class="container">
+                <h2 class="text-center mb-3">Quantum In Motion</h2>
+                <div class="gallery-grid" id="lightbox-gallery">
+                    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                        <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Quantum E-Tron">
+                        <div class="gallery-caption">Quantum E-Tron</div>
+                    </div>
+                    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Quantum S-Series">
+                        <div class="gallery-caption">Quantum S-Series</div>
+                    </div>
+                    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Quantum Manufacturing">
+                        <div class="gallery-caption">Precision Manufacturing</div>
+                    </div>
+                    <div class="gallery-item" data-src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Quantum Technology">
+                        <div class="gallery-caption">Advanced Technology</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox-modal" class="lightbox-modal">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-image">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+            <a class="lightbox-prev">&#10094;</a>
+            <a class="lightbox-next">&#10095;</a>
+        </div>
+
+        <!-- Technology Slider Section -->
+        <section class="tech-slider-section">
+            <div class="container">
+                <h2 class="text-center mb-3">Quantum Technology</h2>
+                <div class="tech-slider">
+                    <div class="slider-container">
+                        <div class="slider-track">
+                            <div class="slide active">
+                                <div class="slide-content">
+                                    <h3>Quantum Battery Technology</h3>
+                                    <p>Our revolutionary solid-state batteries charge in under 10 minutes and provide 1000km of range. Using quantum material science, we've eliminated degradation concerns.</p>
+                                    <div class="tech-image">
+                                        <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Quantum Battery">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide-content">
+                                    <h3>Autonomous Driving System</h3>
+                                    <p>Level 5 autonomy powered by quantum computing algorithms that process environmental data 100x faster than conventional systems.</p>
+                                    <div class="tech-image">
+                                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="Autonomous Driving">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide-content">
+                                    <h3>Quantum AI Assistant</h3>
+                                    <p>An intelligent co-pilot that learns your preferences, anticipates needs, and provides a truly personalized driving experience.</p>
+                                    <div class="tech-image">
+                                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                             alt="AI Assistant">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-btn prev">❮</button>
+                        <div class="slider-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="slider-btn next">❯</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="text-center mb-3">Frequently Asked Questions</h2>
+                <div class="accordion-container">
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>What is the range of Quantum vehicles?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Our current models offer ranges from 700km to 1000km on a single charge, depending on the model and driving conditions. The Quantum E-Tron leads with an 800km range, while our future models will exceed 1200km.</p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>How fast do Quantum vehicles charge?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>With our proprietary Quantum Charging Network, vehicles can charge from 10% to 80% in just 15 minutes. Home charging with our advanced wall connectors provides full overnight charging.</p>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>What level of autonomy do Quantum vehicles have?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p>All Quantum vehicles come equipped with Level 4 autonomy capabilities, allowing for fully autonomous driving in most conditions. Our AI continuously learns and improves through over-the-air updates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="text-center mb-3">What Our Customers Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The Quantum E-Tron has completely transformed my daily commute. The acceleration is unbelievable, and the autonomous features make traffic jams a thing of the past."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">Alex Johnson</div>
+                            <div class="author-title">E-Tron Owner</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I've never experienced such seamless integration of technology and luxury. The AI assistant anticipates my needs before I even realize them."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">Sarah Chen</div>
+                            <div class="author-title">S-Series Owner</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "As an environmental advocate, I'm thrilled with Quantum's commitment to sustainability. The fact that it's the fastest car I've ever driven is just a bonus!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-name">Michael Torres</div>
+                            <div class="author-title">Quantum Ambassador</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="quantum-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quantum Motors</h3>
+                    <p>Pioneering the future of mobility with cutting-edge technology and sustainable innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="warranty.html">Warranty</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>&copy; 2025 Quantum Motors. Pioneering the future of mobility.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Quantum - Connect With The Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --quantum-blue: #0066ff;
+            --neon-cyan: #00ffff;
+            --dark-space: #0a0a12;
+            --light-space: #1a1a2a;
+            --pure-white: #ffffff;
+            --glow: 0 0 20px rgba(0, 255, 255, 0.5);
+            --glow-strong: 0 0 30px rgba(0, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--dark-space);
+            color: var(--pure-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Quantum Splash Screen */
+        .quantum-splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-space);
+            display: grid;
+            place-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease-out;
+        }
+
+        .quantum-loader {
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(0, 255, 255, 0.3);
+            border-top: 3px solid var(--neon-cyan);
+            border-radius: 50%;
+            animation: quantum-spin 1.5s linear infinite;
+        }
+
+        @keyframes quantum-spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .quantum-logo {
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: quantum-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes quantum-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        /* Navigation */
+        .quantum-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 18, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--pure-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .quantum-main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .quantum-hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(10, 10, 18, 0.9), rgba(26, 26, 42, 0.8)),
+                        url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-cyan));
+            color: var(--pure-white);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+
+        .cta-button:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+
+        .cta-button:hover:after {
+            left: 120%;
+        }
+
+        /* Tech Showcase Section */
+        .tech-showcase {
+            padding: 6rem 0;
+            background: var(--light-space);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .tech-item:hover:before {
+            left: 100%;
+        }
+
+        .tech-item h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-item h3 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem 0;
+            color: var(--neon-cyan);
+        }
+
+        .tech-item p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .tech-item ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .tech-item li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .tech-item li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+        }
+
+        /* Quantum Form with Glow Effect */
+        .quantum-form {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            color: var(--neon-cyan);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            color: var(--pure-white);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-group input:not(:placeholder-shown),
+        .form-group textarea:not(:placeholder-shown) {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Google Maps Container Styles */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: 400px;
+            position: relative;
+        }
+        
+        .map-container iframe {
+            border: 0;
+            width: 100%;
+            height: 100%;
+            filter: grayscale(0.3) invert(0.9) hue-rotate(180deg) contrast(1.2);
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(10, 10, 18, 0.8);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--neon-cyan);
+            max-width: 280px;
+        }
+        
+        .map-overlay h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+        }
+        
+        .map-overlay p {
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Site Map Specific Styles */
+        .sitemap-section {
+            padding: 5rem 0;
+            background: var(--dark-space);
+        }
+        
+        .sitemap-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .sitemap-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+        
+        .sitemap-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+        
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .sitemap-category {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        
+        .sitemap-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+            border-color: var(--neon-cyan);
+        }
+        
+        .sitemap-category h3 {
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .sitemap-category ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sitemap-category li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .sitemap-category a {
+            color: var(--pure-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+        
+        .sitemap-category a:before {
+            content: "→";
+            color: var(--neon-cyan);
+            margin-right: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease, margin-right 0.3s ease;
+        }
+        
+        .sitemap-category a:hover {
+            color: var(--neon-cyan);
+            padding-left: 5px;
+        }
+        
+        .sitemap-category a:hover:before {
+            opacity: 1;
+            margin-right: 0.5rem;
+        }
+        
+        /* Footer adjustments */
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: var(--pure-white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--neon-cyan);
+        }
+        
+        /* Footer */
+        .quantum-footer {
+            background: var(--dark-space);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sitemap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-overlay {
+                position: relative;
+                top: 0;
+                left: 0;
+                max-width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .opacity-90 { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div id="quantum-splash" class="quantum-splash">
+        <div class="quantum-loader"></div>
+        <div class="quantum-logo">QUANTUM</div>
+    </div>
+
+    <nav class="quantum-nav">
+        <div class="nav-container">
+            <div class="logo">QUANTUM</div>
+            <ul class="nav-links">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="models.html">🚗 Models</a></li>
+                <li><a href="technology.html">💡 Technology</a></li>
+                <li><a href="experience.html">✨ Experience</a></li>
+                <li><a href="contact.html">📞 Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="quantum-main">
+        <section class="quantum-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Connect With Quantum</h1>
+                    <p class="hero-subtitle">Begin your journey into the future of mobility</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-showcase">
+            <div class="container">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h2>Schedule a Quantum Experience</h2>
+                        <p>Our product specialists will arrange a personalized consultation and immersive demonstration at your nearest Quantum Immersion Center.</p>
+                        <form class="quantum-form" data-quantum-form>
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="model">Model of Interest</label>
+                                <select id="model" name="model">
+                                    <option value="">Select a model</option>
+                                    <option value="e-tron">Quantum E-Tron</option>
+                                    <option value="s-series">Quantum S-Series</option>
+                                    <option value="future">Future Models</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Additional Information</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell us about your automotive needs and preferences..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="cta-button">Request Consultation</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <h2>Global Headquarters</h2>
+                        <p><strong>Quantum Motors International</strong><br>
+                        Innovation District, Silicon Valley<br>
+                        California, CA 94025<br>
+                        United States</p>
+                        
+                        <h3>Contact Information</h3>
+                        <p>Email: <a href="mailto:info@quantummotors.com" style="color: var(--neon-cyan);">info@quantummotors.com</a><br>
+                        Phone: +1 (888) 555-QUANTUM<br>
+                        Fax: +1 (888) 555-QUANTFAX</p>
+                        
+                        <h3>Immersion Centers</h3>
+                        <ul>
+                            <li>New York City</li>
+                            <li>London</li>
+                            <li>Tokyo</li>
+                            <li>Dubai</li>
+                            <li>Singapore</li>
+                            <li>Sydney</li>
+                        </ul>
+                        
+                        <!-- Google Maps Integration -->
+                        <div class="map-container">
+                            <div class="map-overlay">
+                                <h3>Quantum Headquarters</h3>
+                                <p>Innovation District</p>
+                                <p>Silicon Valley, CA</p>
+                            </div>
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d101816.16035991947!2d-122.08624919999999!3d37.3893904!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fb07b9dba1c39%3A0xe1ff55235f576cf!2sSilicon%20Valley%2C%20CA%2C%20USA!5e0!3m2!1sen!2s!4v1719397992458!5m2!1sen!2s" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        
+                        <h3>Follow Our Journey</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link">Twitter</a>
+                            <a href="#" class="social-link">Instagram</a>
+                            <a href="#" class="social-link">LinkedIn</a>
+                            <a href="#" class="social-link">YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Site Map Section -->
+        <section class="sitemap-section">
+            <div class="container">
+                <div class="sitemap-header">
+                    <h2>Quantum Website Site Map</h2>
+                    <p>Navigate our digital universe with ease. Explore all that Quantum has to offer.</p>
+                </div>
+                
+                <div class="sitemap-grid">
+                    <div class="sitemap-category">
+                        <h3>Vehicle Models</h3>
+                        <ul>
+                            <li><a href="models.html#e-tron">Quantum E-Tron</a></li>
+                            <li><a href="models.html#s-series">Quantum S-Series</a></li>
+                            <li><a href="models.html#future">Future Concepts</a></li>
+                            <li><a href="models.html#compare">Compare Models</a></li>
+                            <li><a href="models.html#customize">Customize Your Quantum</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sitemap-category">
+                        <h3>Technology</h3>
+                        <ul>
+                            <li><a href="technology.html#battery">Quantum Battery System</a></li>
+                            <li><a href="technology.html#autonomy">Autonomous Driving</a></li>
+                            <li><a href="technology.html#performance">Performance Engineering</a></li>
+                            <li><a href="technology.html#sustainability">Sustainability</a></li>
+                            <li><a href="technology.html#innovation">Innovation Timeline</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sitemap-category">
+                        <h3>Experience Quantum</h3>
+                        <ul>
+                            <li><a href="experience.html#test-drive">Test Drive</a></li>
+                            <li><a href="experience.html#immersion">Immersion Centers</a></li>
+                            <li><a href="experience.html#events">Events</a></li>
+                            <li><a href="experience.html#ownership">Ownership Experience</a></li>
+                            <li><a href="experience.html#stories">Customer Stories</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sitemap-category">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Quantum</a></li>
+                            <li><a href="leadership.html">Leadership</a></li>
+                            <li><a href="careers.html">Careers</a></li>
+                            <li><a href="press.html">Press Room</a></li>
+                            <li><a href="investors.html">Investor Relations</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sitemap-category">
+                        <h3>Support & Service</h3>
+                        <ul>
+                            <li><a href="support.html">Customer Support</a></li>
+                            <li><a href="charging.html">Charging Network</a></li>
+                            <li><a href="service.html">Service Centers</a></li>
+                            <li><a href="warranty.html">Warranty</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sitemap-category">
+                        <h3>Connect With Us</h3>
+                        <ul>
+                            <li><a href="contact.html">Contact Form</a></li>
+                            <li><a href="newsletter.html">Newsletter</a></li>
+                            <li><a href="social.html">Social Media</a></li>
+                            <li><a href="feedback.html">Feedback</a></li>
+                            <li><a href="locator.html">Find a Dealer</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="quantum-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quantum Motors</h3>
+                    <p>Pioneering the future of mobility with cutting-edge technology and sustainable innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="models.html">Models</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="warranty.html">Warranty</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>&copy; 2025 Quantum Motors. Pioneering the future of mobility.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle the splash screen
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.getElementById('quantum-splash').style.display = 'none';
+            }, 2000);
+            
+            // Form glow effect enhancement
+            const formInputs = document.querySelectorAll('.quantum-form input, .quantum-form textarea, .quantum-form select');
+            
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.boxShadow = '0 0 20px rgba(0, 255, 255, 0.7)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (this.value === '') {
+                        this.style.boxShadow = 'none';
+                    } else {
+                        this.style.boxShadow = '0 0 10px rgba(0, 255, 255, 0.3)';
+                    }
+                });
+            });
+            
+            // Form submission
+            const quantumForm = document.querySelector('[data-quantum-form]');
+            if (quantumForm) {
+                quantumForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // In a real application, you would submit the form data here
+                    alert('Thank you for your interest in Quantum Motors! A specialist will contact you shortly.');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
